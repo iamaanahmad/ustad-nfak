@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>NFAK – Digital Mehfil</title>
+    
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600&family=Inter:wght@300;400;500;600&family=Noto+Nastaliq+Urdu:wght@400;700&family=Yatra+One&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="./style.css">
+  </head>
+  <body>
+    <!-- Immersive Background Effects -->
+    <div id="noise-overlay"></div>
+    <div id="vignette-overlay"></div>
+    <div id="bg-container">
+      <div id="bg-image"></div>
+      <div id="particles">
+        <div class="dust"></div><div class="dust"></div><div class="dust"></div>
+        <div class="dust"></div><div class="dust"></div>
+      </div>
+      <div id="bg-gradient-overlay"></div>
+    </div>
+    
+    <!-- Hidden YouTube Player -->
+    <div id="yt-player-container" style="position: absolute; width: 0; height: 0; overflow: hidden; pointer-events: none; opacity: 0;">
+      <div id="player"></div>
+    </div>
+
+    <main class="app-container">
+      <!-- Top Bar -->
+      <header class="top-bar fade-in" style="animation-delay: 0.2s">
+        <div class="left-header">
+          <div class="time" id="clock">10:59 pm</div>
+          <div class="poetic-line">For the nights when only his voice can heal.</div>
+        </div>
+        
+        <div class="right-header">
+          <div class="credits">Made with respect</div>
+          <div class="status-pill">
+            <span class="dot"></span> <span id="listener-count">330</span> <span class="status-text">ONLINE</span>
+          </div>
+        </div>
+      </header>
+
+      <!-- Center Title -->
+      <section class="center-title-section fade-in" style="animation-delay: 0.6s">
+        <div class="title-glow"></div>
+        <h1 class="hindi-title">नुसरत</h1>
+        <h2 class="urdu-title">نصرت فتح علی خان</h2>
+        <p class="english-subtitle">SHAHENSHAH-E-QAWWALI</p>
+        <div class="sound-on-prompt" id="sound-on-prompt">
+          <i class="fas fa-headphones"></i> Sound on recommended
+        </div>
+      </section>
+
+      <!-- Floating Player Deck -->
+      <section class="bottom-player-section fade-in-up" style="animation-delay: 1s">
+        <div class="player-deck">
+          
+          <div class="deck-left">
+            <div class="album-art">
+              <div class="vinyl-record">
+                <div class="vinyl-center"></div>
+              </div>
+            </div>
+            <div class="track-info">
+              <div class="track-title-container">
+                <span id="current-title" class="track-title">Loading Mehfil...</span>
+              </div>
+              <span id="current-artist" class="track-artist">Ustad Nusrat Fateh Ali Khan</span>
+            </div>
+          </div>
+          
+          <div class="deck-center">
+            <div class="controls">
+              <button id="btn-prev" class="control-btn"><i class="fas fa-backward-step"></i></button>
+              <button id="btn-play" class="control-btn play-btn">
+                <i class="fas fa-play" id="play-icon"></i>
+                <div class="play-glow"></div>
+              </button>
+              <button id="btn-next" class="control-btn"><i class="fas fa-forward-step"></i></button>
+            </div>
+            <div class="progress-container">
+              <span id="time-current">0:00</span>
+              <div class="progress-bar-bg" id="progress-container">
+                <div class="progress-bar-fill" id="progress-bar">
+                  <div class="progress-knob"></div>
+                </div>
+              </div>
+              <span id="time-total">0:00</span>
+            </div>
+          </div>
+          
+          <div class="deck-right">
+            <div class="equalizer" id="equalizer">
+              <div class="bar"></div><div class="bar"></div><div class="bar"></div>
+              <div class="bar"></div><div class="bar"></div>
+            </div>
+            <div class="volume-wrapper">
+              <button id="btn-mute" class="control-btn volume-icon"><i class="fas fa-volume-up" id="mute-icon"></i></button>
+              <div class="volume-slider-bg" id="volume-container">
+                <div class="volume-slider-fill" id="volume-bar"></div>
+              </div>
+            </div>
+          </div>
+          
+        </div>
+      </section>
+    </main>
+
+    <!-- YouTube API -->
+    <script src="https://www.youtube.com/iframe_api"></script>
+    <script type="module" src="./main.js"></script>
+  </body>
+</html>
